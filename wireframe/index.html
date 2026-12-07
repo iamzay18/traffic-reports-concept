@@ -27,6 +27,8 @@
   /* ---------- Page header (outside the devices) ---------- */
   .page-head { display: flex; align-items: center; gap: 20px; padding: 14px 40px; background: var(--bg); border-bottom: 1px solid var(--g3); }
   .page-head h1 { font-size: 15px; }
+  .page-head .try { margin: 4px 0 0; font-size: 13px; color: var(--g1); }
+  body[data-view="numbers"] .page-head .try { display: none; }
   .page-head .views { display: flex; gap: 4px; margin-left: auto; }
   .page-head .views button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
@@ -181,6 +183,7 @@
   <div>
     <div class="eyebrow">Wireframe</div>
     <h1>Traffic violation reports: telling reporters the outcome</h1>
+    <p class="try"><b>Try it:</b> scroll down on the phone and press <b>Send report</b>, then open the new report on the officer&rsquo;s side.</p>
   </div>
   <div class="views" role="tablist" aria-label="Views">
     <button role="tab" data-view="loop" aria-selected="true">Reporter and officer</button>
@@ -326,6 +329,7 @@ const ICONS = `<span class="icons" aria-hidden="true">
 
 // ---------- Render ----------
 function render() {
+  document.body.dataset.view = S.view;
   document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-selected", b.dataset.view === S.view));
   $("#main").innerHTML = S.view === "numbers"
     ? `<div class="canvas">${numbersBlock()}</div>`
