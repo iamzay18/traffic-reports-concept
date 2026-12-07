@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research summary · Traffic violation reports concept</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #fff; color: #111; font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+  nav { font-size: 14px; margin-bottom: 24px; }
+  h1 { font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin-top: 40px; border-top: 1px solid #ddd; padding-top: 20px; }
+  h3 { font-size: 17px; margin-top: 28px; }
+  a { color: #111; }
+  code { font: 0.9em ui-monospace, Menlo, monospace; background: #f2f2f2; padding: 1px 4px; border-radius: 3px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 14px; margin: 16px 0; min-width: 600px; }
+  th, td { border: 1px solid #ddd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f2f2f2; }
+  blockquote { margin: 0; padding-left: 14px; border-left: 3px solid #111; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">Overview</a> · <a href="../deck/">Deck</a> · <a href="../wireframe/">Wireframe</a> · <a href="./">Research summary</a> · <a href="post-log.html">Post log</a></nav>
+<h1>Dashcam reporting: evidence summary</h1>
+<p>Date: 6 December 2026. Desk research only. No interviews yet.</p>
+<p>This is the working research. The focus later narrowed to what happens after you report. The <a href="../deck/">deck</a> and <a href="../wireframe/">wireframe</a> show the final scope.</p>
+<h2>The question</h2>
+<p>People who watch dashcam clips believe the Traffic Police (TP) take no action on reported offences, even obvious ones. Why do they believe this, and what could change it?</p>
+<h2>1. How reporting works today</h2>
+<p>Source: the police e-service page &quot;Submit Feedback on Road Users Committing Traffic Violations&quot;.</p>
+<ul>
+<li><strong>What you need:</strong> Singpass, an email address, the date, time and location, the vehicle plate(s), and evidence &quot;if available&quot; (up to two files, 200MB each). Estimated time: 15 minutes.</li>
+<li><strong>Who can report:</strong> &quot;You must have personally witnessed the traffic violation&quot; and &quot;You must be willing to testify in court regarding the traffic violation that you are reporting.&quot;</li>
+<li><strong>When TP act:</strong> &quot;TP will investigate and take action against violators when the offence was clearly recorded and posed a danger to other road users.&quot;</li>
+<li><strong>What you hear back:</strong> &quot;As our investigations are confidential and we are dealing with a large number of reports, TP will not be providing any update on our findings, unless you are required to testify in Court.&quot;</li>
+<li><strong>Speeding:</strong> TP cannot act on speeding from another vehicle&#39;s dashcam alone, because the speed cannot be verified (MHA written reply).</li>
+</ul>
+<h3>The journey, screen by screen</h3>
+<p>Walked through on 6 December 2026, stopping before submission. Screenshots are not published, because they show personal details.</p>
+<p><strong>Hop 1. SPF information page.</strong> Lists the conditions above. Says the e-service takes &quot;15 min&quot;. The button &quot;Submit via FormSG&quot; leads to hop 2.</p>
+<p><strong>Hop 2. A FormSG router, &quot;Feedback on Road Users&quot;.</strong> Built on FormSG, OGP&#39;s own product. Says &quot;2 mins estimated time to complete&quot;. It is a decision tree, not a report:</p>
+<ol>
+<li>&quot;Are you reporting illegal parking?&quot; Yes or No.</li>
+<li>&quot;Are you reporting offences in carparks other than illegal parking?&quot; Yes or No.</li>
+<li>&quot;Please select a topic you would like to report on&quot;, with numbered internal codes, for example &quot;3.8 Traffic Violations and Other Reports&quot;.</li>
+<li>&quot;Other topics for selection are&quot;, for example &quot;4.4 Traffic violations (e.g. running red light, careless driving, crossing double white lines)&quot;.</li>
+<li>&quot;Are you able to provide corroborative evidence (photographs/video clips) of the violation or independent eyewitness, AND willing to testify in court if required?&quot;</li>
+</ol>
+<p>If the answer is Yes, the form shows a link (&quot;4.4 Log in with Singpass to report @ go.gov.sg/singpass-login-feedback-road-users&quot;), the button turns into &quot;Submission disabled&quot; and a note says &quot;No form submission is required&quot;. The router sends people to the right agency, then hands them off.</p>
+<p><strong>Hop 3. The SPF e-service itself.</strong> A separate system with its own look. It is not FormSG. It has four tabs and warns: &quot;Do not use the Back or Forward button on your browser as this may end your transaction.&quot;</p>
+<ol>
+<li><strong>About You:</strong> NRIC/FIN, name, email and phone, filled in from Myinfo. &quot;A copy of your report will be sent to this email address.&quot;</li>
+<li><strong>Witness/Evidence:</strong> &quot;I confirmed that I have corroborative evidence and/or an independent eyewitness.&quot; This repeats the router&#39;s question. There is a table to add witnesses (ID, name, contact, email, confirm email). For video: &quot;If your video file is too large to be uploaded, you may provide a link to the video. Video Link (URL).&quot;</li>
+<li><strong>Violation:</strong> Violation type (a dropdown), date, a typed 12-hour time (&quot;hh:mm aa&quot;), location as <strong>free text</strong>, a table to add vehicles (number, make, colour) and a description of up to 4,000 characters.</li>
+<li><strong>Confirmation.</strong></li>
+</ol>
+<h3>The sibling service: &quot;Lodge Traffic Accident Report&quot;</h3>
+<p>Screenshots taken 6 December 2026 (not published, because they show personal details). This is a different service from the violation report, but it shows how SPF already handles traffic reports.</p>
+<ul>
+<li><strong>Singpass login and Myinfo prefill.</strong> Name, ID, contact details and address are filled in automatically.</li>
+<li><strong>Role picker includes &quot;Witness&quot;</strong>, next to driver, rider, passenger, pedestrian, cyclist, pillion and vehicle owner.</li>
+<li><strong>Screening questions first:</strong> fatal, hit and run, drink driving, attended by police, public property damage, injury, pedestrian, cyclist.</li>
+<li><strong>Honest expectation setting.</strong> If every answer is No, a banner says: &quot;Police will not investigate into such cases and you are advised to report the matter to your insurance company instead. Click on the Proceed button to lodge the report anyway.&quot; This is the pattern our &quot;who was put at risk&quot; question needs: tell people up front, but still let them file.</li>
+<li><strong>Five steps:</strong> Accident details, Vehicles involved, Persons involved, Attachments, Confirmation. It has &quot;Save as draft&quot; and &quot;4 steps left&quot;.</li>
+<li><strong>Map picker</strong> for the place, plus dropdowns for road surface, weather, traffic flow, control and volume.</li>
+<li><strong>Attachment limit is small.</strong> The description field asks: &quot;Please indicate if you have videos/pictures exceeding 2MB.&quot; A dashcam clip is almost always over 2MB.</li>
+</ul>
+<h2>2. What the journey shows</h2>
+<ol>
+<li><strong>Three hops and two systems.</strong> An info page, then a FormSG router, then Singpass, then a separate four-tab e-service. The time estimates disagree: 15 minutes on the info page, 2 minutes on the router.</li>
+<li><strong>The router exposes internal codes</strong> (&quot;3.8&quot;, &quot;4.4&quot;) and ends with a disabled submit button. The FormSG part works as a signpost, not a form.</li>
+<li><strong>The same question is asked twice.</strong> The router and page 2 both ask about evidence, witnesses and testifying.</li>
+<li><strong>Large clips are pushed to a public link.</strong> If the file is too big, the form asks for a video URL, so people upload the clip somewhere first, often publicly. Reporting nudges people towards posting, which is the behaviour we want to reduce, and it puts other people&#39;s plates and faces online.</li>
+<li><strong>Time and place are typed by hand.</strong> A dashcam file already holds the time and often GPS. The accident report form has a map picker, but this one only has a free-text box.</li>
+<li><strong>Danger is never asked.</strong> TP act when an offence &quot;posed a danger to other road users&quot;, but the form has no question about who was put at risk. That information only gets in if the reporter happens to mention it in the description.</li>
+<li><strong>A copy of the report is emailed.</strong> That is the only thing the reporter hears back, and it is the obvious place to add a way to track the report.</li>
+</ol>
+<h2>3. What this means</h2>
+<ol>
+<li><strong>&quot;Obvious&quot; is not the bar. &quot;Posed a danger&quot; is.</strong> A clear wrong-lane turn on an empty road may be an offence but not a danger, so no action can be the correct outcome. The reporter cannot tell this apart from being ignored.</li>
+<li><strong>Silence is the policy.</strong> Action taken and no action look exactly the same to the reporter. The police give two reasons: confidentiality and volume.</li>
+<li><strong>Only the filmer can report.</strong> Viewers of a clip on Facebook or YouTube cannot report it, because they did not see it themselves. Much of the &quot;no action&quot; anger online comes from people who could not have reported.</li>
+<li><strong>The court condition puts people off.</strong> Being willing to testify is required up front, before anyone knows if the case will go to court.</li>
+</ol>
+<h2>4. What people say</h2>
+<p>Small sample from HardwareZone (a 2025 thread and a 2014 thread). Reddit, Facebook and YouTube are not covered yet (see <a href="post-log.html">the post log</a>).</p>
+<ul>
+<li><strong>No feedback:</strong> &quot;Despite Police won&#39;t share the outcome after u submitted the video.&quot; (2025)</li>
+<li><strong>Doubt:</strong> &quot;if TP is lazy and after uploading, they do nothing for obvious cases then don&#39;t bother.&quot; (2025)</li>
+<li><strong>Filmed but did not report:</strong> &quot;Sometimes I see errant drivers and I have video evidence. Not sure if I should take the trouble to report them.&quot; (2025)</li>
+<li><strong>Post instead of report:</strong> &quot;many post online.&quot; (2025)</li>
+<li><strong>Court burden:</strong> &quot;are u willing to testify in court... if any of it is no, most probably they wont entertain u.&quot; (2014)</li>
+<li><strong>Second-hand proof that it works:</strong> &quot;My friend was fined for beating red light before and that was from someone who send the video to the TP.&quot; (2025)</li>
+</ul>
+<p>Pattern: in 23 posts, only one person says they actually reported, and they don&#39;t say what happened. Most posts are from viewers guessing.</p>
+<h2>5. Action does happen, but only big cases are visible</h2>
+<ul>
+<li>Bartley Road East, February 2026: a driver going against traffic was caught on another car&#39;s dashcam and charged with dangerous driving.</li>
+<li>Kitchener Road, July 2026: after a video circulated online, a driver was arrested for dangerous driving causing hurt.</li>
+</ul>
+<p>So the public only sees action in serious cases that make the news. Ordinary reports that end in a warning or a fine are invisible.</p>
+<h2>6. Precedent: the UK&#39;s Operation Snap</h2>
+<p>The UK police run a national dashcam submission scheme. Figures below come from news reports and FOI data, because the police force pages blocked automated access.</p>
+<ul>
+<li><strong>National:</strong> about 232,700 videos from January 2022 to May 2025. 29% led to warnings, 14% to driver courses and 5% to prosecution, so roughly half led to some action.</li>
+<li><strong>Lincolnshire, 2025:</strong> 2,841 uploads. 1,376 passed on as offences, 759 warnings and 706 no further action. The force publishes a table.</li>
+<li><strong>South Yorkshire:</strong> tells each submitter a positive or negative outcome and publishes outcome data.</li>
+</ul>
+<p>At large volumes, a police force can tell reporters the outcome and publish the numbers. When it does, &quot;they do nothing&quot; becomes a figure people can check.</p>
+<h2>7. What this changes in our direction</h2>
+<p>Written before the final scope. The final design uses three outcomes (action taken, sent for investigation, or no action with a reason and a tip) and leaves the report form for a later step.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Before</th>
+<th>After the research</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Report flow</td>
+<td>Make reporting as easy as posting</td>
+<td><strong>One flow instead of three hops.</strong> Upload the clip directly (no public link), take time and place from the clip or a map, ask once about testifying, and ask <strong>who was put at risk</strong>, because danger is the bar TP use</td>
+</tr>
+<tr>
+<td>Status for the reporter</td>
+<td>Received, reviewed, outcome</td>
+<td>Keep it to <strong>two outcomes</strong> like South Yorkshire: action taken, or no further action with one reason (not clearly recorded, no danger to others, plate unreadable, driver not identified, reporter unavailable to testify)</td>
+</tr>
+<tr>
+<td>Officer view</td>
+<td>Triage queue</td>
+<td>Setting the outcome must take <strong>one click</strong>, because police cite volume as the reason for silence</td>
+</tr>
+<tr>
+<td>Public numbers</td>
+<td>Optional</td>
+<td><strong>Stronger case now.</strong> The UK shows it can work at scale</td>
+</tr>
+<tr>
+<td>Pitch</td>
+<td>Improve police reporting</td>
+<td><strong>OGP&#39;s FormSG already does the routing.</strong> The next step is to bring the report itself, and the follow-up, into one modern flow</td>
+</tr>
+</tbody></table></div>
+<h2>8. Still unknown</h2>
+<ul>
+<li>How many reports TP get in Singapore, and what share lead to action. Not published anywhere I could find. Worth a search of Hansard (sprs.parl.gov.sg).</li>
+<li>The options in the &quot;Violation type&quot; dropdown, the upload limits on the Witness/Evidence page, and what the Confirmation page and the emailed copy look like.</li>
+<li>Whether the Police@SG app route is any different.</li>
+<li>Whether reporters are ever contacted when the outcome is a warning or a fine, or only when it goes to court.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.police.gov.sg/E-Services/Submit-Feedback-on-Road-Users-Committing-Traffic-Violations">SPF: Submit Feedback on Road Users Committing Traffic Violations</a></li>
+<li><a href="https://www.mha.gov.sg/media-room/newsroom/written-reply-to-pq-on-the-rules-of-engagement-when-the-traffic-police-spots-a-lorry-travelling-at-a-speed-higher-than-60km-h-by-mr-k-shanmugam-minister-for-home-affairs-and-minister-for-law/">MHA: written reply on lorry speeding and dashcam evidence</a></li>
+<li><a href="https://www.mha.gov.sg/mediaroom/parliamentary/oral-reply-to-pq-on-road-safety-measures-enforcement-efforts-and-adequacy-of-penalties-to-deter-dangerous-driving/">MHA: oral reply on road safety and enforcement</a></li>
+<li><a href="https://forums.hardwarezone.com.sg/threads/errant-drivers-would-you-bother-to-report-them.7165713/">HardwareZone: Errant drivers, would you bother to report them? (2025)</a></li>
+<li><a href="https://forums.hardwarezone.com.sg/threads/can-i-report-to-traffic-police.4856889/">HardwareZone: Can I report to Traffic Police? (2014)</a></li>
+<li><a href="https://mothership.sg/2026/02/drive-against-traffic-bartley-road-east/">Mothership: driving against traffic, Bartley Road East (Feb 2026)</a></li>
+<li><a href="https://www.police.gov.sg/Media-Hub/News/2026/02/20260224_motorist_to_be_charged_with_dangerous_driving">SPF: motorist to be charged with dangerous driving (24 Feb 2026)</a></li>
+<li><a href="https://mothership.sg/2026/07/man-arrested-collide-motorcyclist-jalan-besar/">Mothership: man arrested after collision with motorcyclist, Jalan Besar (Jul 2026)</a></li>
+<li><a href="https://www.confused.com/press/releases/2025/vigilant-road-users-capture-dangerous-driving-offences">Confused.com: 230,000 dangerous driving offences captured since 2022</a></li>
+<li><a href="https://www.lincsonline.co.uk/lincoln/more-than-2-800-videos-of-bad-driving-submitted-to-police-by-9454665/">Lincs Online: 2,800 videos submitted to Lincolnshire Police in 2025</a></li>
+<li><a href="https://www.southyorkshire.police.uk/police-forces/south-yorkshire-police/areas/campaigns/campaigns/operation-snap--get-involved/">South Yorkshire Police: Operation Snap</a> (blocked automated access; detail taken from search results)</li>
+<li><a href="https://www.hellorayo.co.uk/greatest-hits/northamptonshire/news/12-dangerous-driving-prosecutions-thanks-to-operation-snap">Northamptonshire: 12 prosecutions in six months from Operation Snap</a></li>
+</ul>
+
+</main>
+</body>
+</html>
