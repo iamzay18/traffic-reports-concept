@@ -2,7 +2,7 @@
 
 Date: 6 December 2026. Desk research only. No interviews yet.
 
-This is the working research. The focus later narrowed to what happens after you report. The [deck](../deck/) and [wireframe](../wireframe/) show the final scope.
+This is the working research. The focus later narrowed to what happens after you report. The [deck](../deck.pdf) and [wireframe](../wireframe/) show the final scope.
 
 ## The question
 

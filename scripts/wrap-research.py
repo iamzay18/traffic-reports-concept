@@ -29,7 +29,7 @@ TEMPLATE = """<!doctype html>
 </head>
 <body>
 <main>
-<nav><a href="../">Overview</a> · <a href="../deck/">Deck</a> · <a href="../wireframe/">Wireframe</a> · <a href="./">Research summary</a> · <a href="post-log.html">Post log</a></nav>
+<nav><a href="../">Overview</a> · <a href="../deck.pdf">Deck (PDF)</a> · <a href="../wireframe/">Wireframe</a> · <a href="./">Research summary</a> · <a href="post-log.html">Post log</a></nav>
 {body}
 </main>
 </body>
