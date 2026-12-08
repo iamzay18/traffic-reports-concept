@@ -175,6 +175,62 @@
   .bars .track { height: 12px; background: var(--g5); border: 1px solid var(--g3); border-radius: 2px; }
   .bars .track i { display: block; height: 100%; background: var(--g1); }
   .note { border: 1px dashed var(--g2); padding: 8px 12px; border-radius: 4px; color: var(--g1); }
+
+  /* ---------- Narrow screens: one device at a time ----------
+     Below 960px the phone and the browser window no longer fit side by side.
+     Tabs switch between them, and a step bar says when to switch. */
+  .panes, .handoff, .back, .try .narrow { display: none; }
+  @media (max-width: 960px) {
+    .page-head { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 16px; }
+    .page-head > div:first-child { min-width: 0; }
+    .page-head .views { display: none; }
+    .page-head #reset { flex-shrink: 0; font-size: 12px; padding: 4px 10px; }
+    .try .wide { display: none; }
+    .try .narrow { display: inline; }
+
+    .panes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; position: sticky; top: 0; z-index: 10; padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--g3); }
+    .panes button { padding: 8px 4px; font-weight: 600; font-size: 13px; }
+    .panes button[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .panes .dot-new { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-left: 5px; vertical-align: 2px; }
+
+    .canvas { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 12px 32px; }
+    .device-block { width: 100%; max-width: 560px; margin: 0 auto; }
+    body[data-pane="reporter"] .device-block.officer, body[data-pane="officer"] .device-block.reporter { display: none; }
+
+    .handoff { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; width: 100%; max-width: 560px; margin: 0 auto; background: var(--bg); border: 2px solid var(--ink); border-radius: 8px; padding: 10px 12px; }
+    .handoff .step { grid-column: 1 / -1; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--g1); }
+    .handoff button { white-space: nowrap; }
+
+    /* Reporter: the viewer is already on a phone, so drop the phone frame and let the page scroll. */
+    .phone { width: 100%; height: auto; padding: 0; border-radius: 14px; background: none; box-shadow: 0 0 0 1px var(--g3), 0 6px 16px rgba(0,0,0,.08); }
+    .phone::before, .phone::after, .island, .statusbar, .home, .safari { display: none; }
+    .screen { height: auto; border-radius: 14px; }
+    .webview, .mail { overflow: visible; }
+    .mailbar { padding-top: 10px; }
+
+    /* Officer: same internal system, narrowed. The list and the report take turns. */
+    .window { width: 100%; height: auto; }
+    .tab { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .addr .url { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .addr .intranet { white-space: nowrap; }
+    .app-top .sys { display: none; }
+    .app-body { display: block; }
+    .side { flex-direction: row; gap: 4px; padding: 8px; border-right: 0; border-bottom: 1px solid var(--g4); }
+    .side button { gap: 8px; }
+    .side .sep, .nav-off { display: none; }
+    .queue { border-right: 0; overflow: visible; }
+    .detail { overflow: visible; padding: 12px 14px 20px; }
+    .back { display: block; align-self: flex-start; }
+    body[data-sel="1"] .queue, body[data-sel="0"] .detail { display: none; }
+
+    /* Public numbers */
+    .pub .masthead { padding: 4px 16px; }
+    .pub .agency, .pub .content { padding-left: 16px; padding-right: 16px; }
+    .pub h2 { font-size: 20px; }
+    .tiles { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .bars { grid-template-columns: 1fr 40px; gap: 4px 10px; }
+    .bars > span:nth-child(3n+1) { grid-column: 1 / -1; margin-top: 6px; }
+  }
 </style>
 </head>
 <body>
@@ -183,7 +239,7 @@
   <div>
     <div class="eyebrow">Wireframe</div>
     <h1>Traffic violation reports: telling reporters the outcome</h1>
-    <p class="try"><b>Try it:</b> scroll down on the phone and press <b>Send report</b>, then open the new report on the officer&rsquo;s side.</p>
+    <p class="try"><b>Try it:</b> <span class="wide">scroll down on the phone and press <b>Send report</b>, then open the new report on the officer&rsquo;s side.</span><span class="narrow">send a report as the reporter, then review it as the officer. The steps below tell you when to switch.</span></p>
   </div>
   <div class="views" role="tablist" aria-label="Views">
     <button role="tab" data-view="loop" aria-selected="true">Reporter and officer</button>
@@ -191,6 +247,11 @@
   </div>
   <button type="button" id="reset">Reset demo</button>
 </header>
+<nav class="panes" aria-label="Show">
+  <button type="button" data-pane="reporter">Reporter</button>
+  <button type="button" data-pane="officer">Officer</button>
+  <button type="button" data-pane="numbers">Public numbers</button>
+</nav>
 
 <main id="main"></main>
 
@@ -223,6 +284,7 @@ const OUTCOMES = {
 function initialState() {
   return {
     view: "loop",
+    pane: "reporter",        // narrow screens only: reporter | officer
     screen: "form",          // form | sent | inbox | email | status | reports
     statusId: "TP-2026-1206-0412",
     emailId: null,
@@ -330,10 +392,54 @@ const ICONS = `<span class="icons" aria-hidden="true">
 // ---------- Render ----------
 function render() {
   document.body.dataset.view = S.view;
-  document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-selected", b.dataset.view === S.view));
+  document.body.dataset.pane = S.pane;
+  document.body.dataset.sel = S.selected ? "1" : "0";
+  // Mark an open email as read before the tabs and step bar are drawn.
+  if (S.view === "loop" && S.screen === "email") { const open = S.emails.find(x => x.id === S.emailId); if (open) open.read = true; }
+  document.querySelectorAll(".views [data-view]").forEach(b => b.setAttribute("aria-selected", b.dataset.view === S.view));
+  const r = demo(), e2 = S.emails.find(e => e.id === "e2");
+  const dot = { reporter: !!(e2 && !e2.read), officer: r.status === "received" || r.status === "reviewing" };
+  document.querySelectorAll(".panes [data-pane]").forEach(b => {
+    const p = b.dataset.pane;
+    b.setAttribute("aria-selected", p === "numbers" ? S.view === "numbers" : S.view === "loop" && S.pane === p);
+    b.innerHTML = b.textContent + (dot[p] ? `<span class="dot-new" aria-label="(new)"></span>` : "");
+  });
   $("#main").innerHTML = S.view === "numbers"
     ? `<div class="canvas">${numbersBlock()}</div>`
-    : `<div class="canvas">${phoneBlock()}${desktopBlock()}</div>`;
+    : `<div class="canvas">${handoff()}${phoneBlock()}${desktopBlock()}</div>`;
+}
+
+// ---------- Narrow screens ----------
+const narrow = () => matchMedia("(max-width: 960px)").matches;
+
+// After a tap that changes the screen, bring the step bar back into view.
+function toTop() {
+  if (!narrow()) return;
+  const y = $("#main").getBoundingClientRect().top + scrollY - $(".panes").offsetHeight;
+  if (scrollY > y) scrollTo(0, y);
+}
+
+// Step bar, shown only on narrow screens. It tells the viewer when to switch device.
+function handoff() {
+  const r = demo(), e2 = S.emails.find(e => e.id === "e2");
+  const go = (attrs, label) => `<button type="button" class="primary" ${attrs}>${label}</button>`;
+  let step, text, btn = "";
+  if (r.status === "draft") {
+    step = 1;
+    if (S.pane === "reporter") text = "Scroll down and press <b>Send report</b>.";
+    else { text = "Send the report from the reporter&rsquo;s phone first."; btn = go(`data-pane="reporter"`, "Go to reporter"); }
+  } else if (r.status !== "closed") {
+    step = 2;
+    if (S.pane === "reporter") { text = "Report sent. Now review it as the officer."; btn = go(`data-pane="officer"`, "Go to officer"); }
+    else if (S.selected === r.id) text = "Choose an outcome and save. The preview shows what the reporter will read.";
+    else { text = "The demo report is at the top of the list."; btn = go(`data-row="${r.id}"`, "Open it"); }
+  } else {
+    step = 3;
+    if (S.pane === "officer") { text = "Outcome saved. The reporter gets an email."; btn = go(`data-pane="reporter" data-email="e2"`, "See it"); }
+    else if (e2 && !e2.read) { text = "The officer saved an outcome. The reporter has an email."; btn = go(`data-email="e2"`, "Open email"); }
+    else text = "This is what the reporter sees. Press <b>Reset demo</b> to try another outcome.";
+  }
+  return `<div class="handoff"><span class="step">Step ${step} of 3</span><p>${text}</p>${btn}</div>`;
 }
 
 // ===== Reporter: phone =====
@@ -341,7 +447,7 @@ const JUMPS = [["form", "Report"], ["sent", "Sent"], ["inbox", "Email"], ["statu
 
 function phoneBlock() {
   const cur = S.screen === "email" ? "inbox" : S.screen;
-  return `<div class="device-block">
+  return `<div class="device-block reporter">
     <div class="caption"><span class="platform">Mobile web</span><span class="who">Reporter, on their own phone</span></div>
     <div class="jump"><span>Jump to</span>${JUMPS.map(([k, l]) => `<button type="button" data-screen="${k}" aria-current="${cur === k}">${l}</button>`).join("")}</div>
     <div class="phone"><div class="screen">
@@ -547,10 +653,10 @@ function desktopBlock() {
           </div>`; }).join("")
         : `<div class="empty">${S.filter === "open" ? "No reports to review. New reports appear here." : "No completed reviews yet."}</div>`}
       </div>
-      <div class="detail">${detail()}</div>
+      <div class="detail"><button type="button" class="link small back" data-back="1">&#8249; All reports</button>${detail()}</div>
     </div>
   </div>`;
-  return `<div class="device-block">
+  return `<div class="device-block officer">
     <div class="caption"><span class="platform">Desktop</span><span class="who">Traffic Police officer, internal system</span></div>
     <div class="jump"><span class="note">Choosing an outcome updates the reporter's status and sends the email. If two reports look like the same incident, the officer confirms the match first.</span></div>
     ${windowChrome("Public Reports | Traffic Police", "https://<b>reports.tp.police.gov.sg</b>/queue", true, inner)}
@@ -697,16 +803,26 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button, [data-row]");
   if (!t) return;
   if (t.dataset.view) { S.view = t.dataset.view; render(); return; }
-  if (t.id === "reset") { S = initialState(); render(); return; }
+  if (t.id === "reset") { S = initialState(); render(); if (narrow()) scrollTo(0, 0); return; }
+  if (t.dataset.link) return setLink(t.dataset.link);
+  if (t.dataset.pane) {
+    if (t.dataset.pane === "numbers") S.view = "numbers"; else { S.view = "loop"; S.pane = t.dataset.pane; }
+    if (t.dataset.email) { S.emailId = t.dataset.email; S.screen = "email"; }
+    render(); return toTop();
+  }
+  if (t.dataset.back) { S.selected = null; S.draftOutcome = null; S.draftReason = ""; render(); return toTop(); }
+  handle(t);
+  toTop();
+});
+function handle(t) {
   if (t.id === "send") return sendReport();
   if (t.id === "save") return saveOutcome();
-  if (t.dataset.link) return setLink(t.dataset.link);
   if (t.dataset.screen) { S.screen = t.dataset.screen; if (S.screen === "status") S.statusId = demo().id; render(); return; }
   if (t.dataset.status) { S.statusId = t.dataset.status; S.screen = "status"; render(); return; }
   if (t.dataset.email) { S.emailId = t.dataset.email; S.screen = "email"; render(); return; }
   if (t.dataset.filter) { S.filter = t.dataset.filter; render(); return; }
   if (t.dataset.row) return openRow(t.dataset.row);
-});
+}
 document.addEventListener("keydown", e => {
   const row = e.target.closest?.("[data-row]");
   if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openRow(row.dataset.row); }
@@ -721,6 +837,7 @@ document.addEventListener("change", e => {
 (function preset() {
   const p = new URLSearchParams(location.search);
   if (p.get("view")) S.view = p.get("view");
+  if (p.get("pane")) S.pane = p.get("pane");
   const pr = p.get("preset");
   if (["sent", "reviewing", "closed"].includes(pr)) sendReport();
   const pairA = byId("TP-2026-1205-0404");
